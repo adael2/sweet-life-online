@@ -1,0 +1,11 @@
+@SweetLifeOnline.Api_HostAddress = http://localhost:5288
+
+GET {{SweetLifeOnline.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{SweetLifeOnline.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

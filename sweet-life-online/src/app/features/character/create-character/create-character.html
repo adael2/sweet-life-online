@@ -1,0 +1,4 @@
+<h2>Crear personaje</h2>
+    <p>El formulario real llega el día 5. Por hoy, un personaje de prueba:</p>
+    <button (click)="createTest()" [disabled]="loading()">Crear personaje de prueba</button>
+    @if (error()) { <p style="color:#c00">{{ error() }}</p> }

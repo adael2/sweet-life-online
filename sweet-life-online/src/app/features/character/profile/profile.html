@@ -1,0 +1,9 @@
+@if (character(); as c) {
+    <h2>{{ c.name }}</h2>
+    <p>Nivel {{ c.level }} · {{ c.totalXp }} XP</p>
+    <ul>
+    @for (s of c.stats; track s.type) {
+        <li>{{ s.type }}: nivel {{ s.value }} ({{ s.xp }} XP)</li>
+    }
+    </ul>
+}

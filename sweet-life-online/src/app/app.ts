@@ -8,18 +8,4 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.scss',
   templateUrl: './app.html',
 })
-export class App {
-  protected readonly title = signal('sweet-life-online');
-  private readonly apiService = new ApiService();
-
-  ngOnInit() {
-    this.apiService.get('ping').subscribe({
-      next: (response) => {
-        console.log('API Response:', response);
-      },
-      error: (error) => {
-        console.error('API Error:', error);
-      }
-    });
-  }
-}
+export class App {}

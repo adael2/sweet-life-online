@@ -1,16 +1,17 @@
 import { Component, inject, signal } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CharacterService } from '../../../core/services/character.service';
 import { Router } from '@angular/router';
+import { Avatar } from '../../../shared/avatar/avatar';
 import {
   ACCESSORY_OPTIONS, BODY_OPTIONS, HAIR_OPTIONS, OUTFIT_OPTIONS, 
   SKIN_COLORS, HAIR_COLORS
 } from '../../../core/models/appearance-options.model';
 
-type Appearance = 'body' | 'hair' | 'outfit' | 'accessory' | 'skinColor' | 'hairColor';
+type AppearanceField = 'body' | 'hair' | 'outfit' | 'accessory' | 'skinColor' | 'hairColor';
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, Avatar],
   selector: 'app-create-character',
   styleUrl: './create-character.scss',
   templateUrl: './create-character.html',
@@ -30,8 +31,8 @@ export class CreateCharacter {
   loading = signal(false);
   error = signal<string | null>(null);
 
-  form = this.formBuilder.group({
-    name: [''],
+  form = this.formBuilder.nonNullable.group({
+    name: ['', { validators: [Validators.required, Validators.minLength(3), Validators.maxLength(20)] }],
     body: [this.bodies[0].value],
     hair: [this.hairs[0].value],
     outfit: [this.outfits[0].value],
@@ -41,10 +42,10 @@ export class CreateCharacter {
   });
 
   get name() { return this.form.get('name'); }
-  get value() { return this.form.value; }
+  get value() { return this.form.getRawValue(); }
 
-  pickOption(appearance: Appearance, value: string) {
-    this.form.get(appearance)?.setValue(value);
+  pickOption(field: AppearanceField, value: string) {
+    this.form.controls[field]?.setValue(value);
   }
 
   randomizeAppearance() {

@@ -1,4 +1,5 @@
 @if (character(); as c) {
+    <app-avatar [appearance]="c.appearance" class="avatar"></app-avatar>
     <h2>{{ c.name }}</h2>
     <p>Nivel {{ c.level }} · {{ c.totalXp }} XP</p>
     <ul>

@@ -51,7 +51,7 @@
       <div class="swatches">
         @for (c of skinColors; track c) {
           <button type="button" class="swatch" [class.on]="value.skinColor === c"
-                  [style.background]="c" [attr.aria-label]="'Piel ' + c" (click)="pickOption('skinColor', c)"></button>
+                  [style.background]="c" [attr.aria-label]="'Skin ' + c" (click)="pickOption('skinColor', c)"></button>
         }
       </div>
     </div>
@@ -61,7 +61,7 @@
       <div class="swatches">
         @for (c of hairColors; track c) {
           <button type="button" class="swatch" [class.on]="value.hairColor === c"
-                  [style.background]="c" [attr.aria-label]="'Cabello ' + c" (click)="pickOption('hairColor', c)"></button>
+                  [style.background]="c" [attr.aria-label]="'Hair ' + c" (click)="pickOption('hairColor', c)"></button>
         }
       </div>
     </div>
@@ -69,15 +69,7 @@
 
   <aside class="preview">
     <h3>Preview</h3>
-    <!-- TODO: On day 6 it will be replaced by the avatar with layers -->
-    <div class="placeholder">
-      <div class="dot" [style.background]="value.skinColor" title="Skin"></div>
-      <div class="dot" [style.background]="value.hairColor" title="Hair"></div>
-    </div>
-    <p class="summary">
-      {{ value.body }} · {{ value.hair }}<br />
-      {{ value.outfit }} · {{ value.accessory }}
-    </p>
+    <app-avatar [appearance]="value" class="avatar"></app-avatar>
   </aside>
 
   <div class="actions">

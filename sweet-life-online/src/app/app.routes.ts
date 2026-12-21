@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { hasCharacterGuard } from './core/guards/has-character.guard';
+import { noCharacterGuard } from './core/guards/no-character-gard';
 
 export const routes: Routes = [
     {
@@ -14,6 +15,7 @@ export const routes: Routes = [
     },
     {
         path: 'create-character',
+        canActivate: [noCharacterGuard],
         loadComponent: () => import('./features/character/create-character/create-character').then(m => m.CreateCharacter)
     },
     { path: '**', redirectTo: 'profile' }

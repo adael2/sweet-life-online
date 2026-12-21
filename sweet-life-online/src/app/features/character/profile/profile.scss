@@ -1,0 +1,29 @@
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 600px) {
+  .hero { grid-template-columns: 200px 1fr; }
+}
+
+.hero-info h2 { margin: 0; font-size: 1.6rem; }
+.hero-level { margin: .25rem 0 .75rem; font-weight: 600; color: #3f51b5; }
+.xp-text, .total { margin: .35rem 0 0; font-size: .85rem; color: #555; }
+
+.bar {
+  height: 14px; background: #e4e6f2; border-radius: 999px; overflow: hidden;
+  &.small { height: 8px; }
+}
+.fill {
+  height: 100%; background: linear-gradient(90deg, #5c6bc0, #3f51b5);
+  border-radius: 999px; transition: width .4s ease;
+}
+
+.stats h3 { margin-bottom: .75rem; }
+.stat { margin-bottom: 1rem; }
+.stat-head { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: .3rem; }
+.stat small { color: #666; }

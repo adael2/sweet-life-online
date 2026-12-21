@@ -1,10 +1,32 @@
 @if (character(); as c) {
-    <app-avatar [appearance]="c.appearance" class="avatar"></app-avatar>
-    <h2>{{ c.name }}</h2>
-    <p>Nivel {{ c.level }} · {{ c.totalXp }} XP</p>
-    <ul>
-    @for (s of c.stats; track s.type) {
-        <li>{{ s.type }}: nivel {{ s.value }} ({{ s.xp }} XP)</li>
-    }
-    </ul>
+    <section class="hero">
+        <app-avatar [appearance]="c.appearance"></app-avatar>
+
+        <div class="hero-info">
+            <h2 class="hero-name">{{ c.name }}</h2>
+            <p class="hero-level">Level {{ c.level }}</p>
+
+            <div class="bar" role="progressbar" [attr.aria-valuenow]="xpPercent()" aria-valuemin="0" aria-valuemax="100">
+                <div class="fill" [style.width.%]="xpPercent()"></div>
+            </div>
+            <p class="xp-text">{{ xpIntoLevel() }} / {{ xpForNextLevel() }} XP for next level {{ c.level + 1 }}</p>
+            <p class="total">{{ c.totalXp}} Total XP</p>
+        </div>
+    </section>
+
+    <section class="stats">
+        <h3>Attributes</h3>
+        @for (s of stats(); track s.label) {
+            <div class="stat">
+                <div class="stat-head">
+                    <span>{{ s.label }}</span>
+                    <span>{{ s.level }}</span>
+                </div>
+                <div class="bar small">
+                    <div class="fill" [style.width.%]="s.percent"></div>
+                </div>
+                <small>{{ s.xp }} / {{ s.next }} XP</small>
+            </div>
+        }
+    </section>
 }

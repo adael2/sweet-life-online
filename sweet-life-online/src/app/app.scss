@@ -1,14 +1,4 @@
-.header {
-    padding: 1rem;
-    background-color: #3f51b5;
-    color: white;
-}
-.header-title {
-    margin: 0;
-    font-size: 1.5rem;
-}
-.content {
-    padding: 1rem;
-    max-width: 720px;
-    margin: 0 auto;
-}
+.top { padding: 1rem; background: #3f51b5; color: #fff; }
+.top a { color: inherit; text-decoration: none; }
+.top h1 { margin: 0; font-size: 1.25rem; }
+.content { padding: 1rem; max-width: 720px; margin: 0 auto; }

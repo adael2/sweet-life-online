@@ -8,6 +8,6 @@ export const hasCharacterGuard: CanActivateFn = () => {
   const router = inject(Router);
 
   return characters.loadMine().pipe(
-    map(c => (c ? true : router.createUrlTree(['/crear-personaje'])))
+    map(c => (c ? true : router.createUrlTree(['/create-character'])))
   );
 };

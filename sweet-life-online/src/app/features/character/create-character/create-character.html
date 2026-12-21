@@ -1,4 +1,91 @@
-<h2>Crear personaje</h2>
-    <p>El formulario real llega el día 5. Por hoy, un personaje de prueba:</p>
-    <button (click)="createTest()" [disabled]="loading()">Crear personaje de prueba</button>
-    @if (error()) { <p style="color:#c00">{{ error() }}</p> }
+<h2>Create your character</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()" class="layout">
+  <section class="fields">
+    <label class="field">
+      <span>Name</span>
+      <input type="text" formControlName="name" maxlength="30" placeholder="What's your name in this world?" />
+      @if (name?.touched && name?.invalid) {
+        <small class="err">The name must be between 2 and 30 characters.</small>
+      }
+    </label>
+
+    <div class="group">
+      <span class="label">Body</span>
+      <div class="chips">
+        @for (o of bodies; track o.value) {
+          <button type="button" class="chip" [class.on]="value.body === o.value" (click)="pickOption('body', o.value)">{{ o.label }}</button>
+        }
+      </div>
+    </div>
+
+    <div class="group">
+      <span class="label">Hair</span>
+      <div class="chips">
+        @for (o of hairs; track o.value) {
+          <button type="button" class="chip" [class.on]="value.hair === o.value" (click)="pickOption('hair', o.value)">{{ o.label }}</button>
+        }
+      </div>
+    </div>
+
+    <div class="group">
+      <span class="label">Outfit</span>
+      <div class="chips">
+        @for (o of outfits; track o.value) {
+          <button type="button" class="chip" [class.on]="value.outfit === o.value" (click)="pickOption('outfit', o.value)">{{ o.label }}</button>
+        }
+      </div>
+    </div>
+
+    <div class="group">
+      <span class="label">Accessory</span>
+      <div class="chips">
+        @for (o of accessories; track o.value) {
+          <button type="button" class="chip" [class.on]="value.accessory === o.value" (click)="pickOption('accessory', o.value)">{{ o.label }}</button>
+        }
+      </div>
+    </div>
+
+    <div class="group">
+      <span class="label">Skin Color</span>
+      <div class="swatches">
+        @for (c of skinColors; track c) {
+          <button type="button" class="swatch" [class.on]="value.skinColor === c"
+                  [style.background]="c" [attr.aria-label]="'Piel ' + c" (click)="pickOption('skinColor', c)"></button>
+        }
+      </div>
+    </div>
+
+    <div class="group">
+      <span class="label">Hair Color</span>
+      <div class="swatches">
+        @for (c of hairColors; track c) {
+          <button type="button" class="swatch" [class.on]="value.hairColor === c"
+                  [style.background]="c" [attr.aria-label]="'Cabello ' + c" (click)="pickOption('hairColor', c)"></button>
+        }
+      </div>
+    </div>
+  </section>
+
+  <aside class="preview">
+    <h3>Preview</h3>
+    <!-- TODO: On day 6 it will be replaced by the avatar with layers -->
+    <div class="placeholder">
+      <div class="dot" [style.background]="value.skinColor" title="Skin"></div>
+      <div class="dot" [style.background]="value.hairColor" title="Hair"></div>
+    </div>
+    <p class="summary">
+      {{ value.body }} · {{ value.hair }}<br />
+      {{ value.outfit }} · {{ value.accessory }}
+    </p>
+  </aside>
+
+  <div class="actions">
+    <button type="button" class="secondary" (click)="randomizeAppearance()">🎲 Random</button>
+    <button type="submit" class="primary" [disabled]="loading()">
+      {{ loading() ? 'Creating…' : 'Start Adventure' }}
+    </button>
+  </div>
+
+  @if (error()) { <p class="err">{{ error() }}</p> }
+</form>

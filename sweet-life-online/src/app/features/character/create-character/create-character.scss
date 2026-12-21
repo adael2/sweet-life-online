@@ -1,0 +1,45 @@
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 720px) {
+  .layout { grid-template-columns: 1fr 220px; }
+  .actions, .err { grid-column: 1 / -1; }
+}
+
+.fields { display: flex; flex-direction: column; gap: 1.25rem; }
+.field { display: flex; flex-direction: column; gap: .35rem; }
+.field input {
+  padding: .6rem .75rem; font-size: 1rem;
+  border: 1px solid #bbb; border-radius: 8px;
+}
+.label { display: block; font-weight: 600; margin-bottom: .4rem; }
+
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip {
+  padding: .4rem .8rem; border: 1px solid #bbb; border-radius: 999px;
+  background: #fff; cursor: pointer;
+  &.on { background: #3f51b5; color: #fff; border-color: #3f51b5; }
+}
+
+.swatches { display: flex; flex-wrap: wrap; gap: .5rem; }
+.swatch {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 2px solid #ddd; cursor: pointer;
+  &.on { border-color: #3f51b5; box-shadow: 0 0 0 3px rgba(63, 81, 181, .3); }
+}
+
+.preview {
+  border: 1px dashed #bbb; border-radius: 12px; padding: 1rem; text-align: center;
+  .placeholder { display: flex; justify-content: center; gap: 1rem; margin: 1rem 0; }
+  .dot { width: 56px; height: 56px; border-radius: 50%; border: 2px solid #ddd; }
+  .summary { font-size: .85rem; color: #555; }
+}
+
+.actions { display: flex; gap: .75rem; justify-content: flex-end; }
+.primary, .secondary { padding: .65rem 1.2rem; border-radius: 8px; font-size: 1rem; cursor: pointer; }
+.primary { background: #3f51b5; color: #fff; border: 0; &:disabled { opacity: .6; cursor: default; } }
+.secondary { background: #fff; border: 1px solid #bbb; }
+.err { color: #c00; }

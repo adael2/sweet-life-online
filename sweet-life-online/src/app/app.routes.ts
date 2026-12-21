@@ -9,8 +9,8 @@ export const routes: Routes = [
     },
     {
         path: 'profile',
-        loadComponent: () => import('./features/character/profile/profile').then(m => m.Profile),
-        canActivate: [hasCharacterGuard]
+        canActivate: [hasCharacterGuard],
+        loadComponent: () => import('./features/character/profile/profile').then(m => m.Profile)
     },
     {
         path: 'create-character',

@@ -1,0 +1,132 @@
+<div class="head">
+  <h2>Missions</h2>
+  <button type="button" class="primary" (click)="toggleForm()">
+    {{ showForm() ? 'Cancel' : '+ New mission' }}
+  </button>
+</div>
+
+@if (showForm()) {
+  <form [formGroup]="form" (ngSubmit)="submit()" class="card form">
+    <label class="field">
+      <span>Title</span>
+      <input type="text" formControlName="title" maxlength="100" placeholder="Ej. Get ComTIA Security+" />
+      @if (title.touched && title.invalid) {
+        <small class="err">The title has to be between 3 and 100 characters.</small>
+      }
+    </label>
+
+    <label class="field">
+      <span>Decription (optional)</span>
+      <textarea formControlName="description" rows="2" maxlength="500"></textarea>
+    </label>
+
+    <div class="row">
+      <label class="field">
+        <span>Category</span>
+        <select formControlName="category">
+          @for (c of categories; track c) {
+            <option [value]="c">{{ statLabels[c] }}</option>
+          }
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Difficulty</span>
+        <select formControlName="difficulty">
+          @for (d of difficulties; track d) {
+            <option [value]="d">{{ difficultyLabels[d] }} (+{{ difficultyXp[d] }} XP)</option>
+          }
+        </select>
+      </label>
+    </div>
+
+    <div class="row">
+      <label class="field">
+        <span>Due Date (optional)</span>
+        <input type="date" formControlName="dueDate" />
+      </label>
+
+      <label class="field">
+        <span>Goal step…</span>
+        <select formControlName="parentMissionId">
+          <option [ngValue]="null">None (single goal)</option>
+          @for (p of parentOptions(); track p.id) {
+            <option [ngValue]="p.id">{{ p.title }}</option>
+          }
+        </select>
+      </label>
+    </div>
+
+    <p class="reward">Reward: <strong>+{{ difficultyXp[selectedDifficulty] }} XP</strong></p>
+
+    <div class="actions">
+      <button type="submit" class="primary" [disabled]="saving()">
+        {{ saving() ? 'Saving…' : 'Create a mission' }}
+      </button>
+    </div>
+  </form>
+}
+
+<form [formGroup]="filters" class="filters">
+  <label>
+    <span>Status</span>
+    <select formControlName="status">
+      @for (s of statusFilters; track s.label) {
+        <option [value]="s.value">{{ s.label }}</option>
+      }
+    </select>
+  </label>
+
+  <label>
+    <span>Category</span>
+    <select formControlName="category">
+      <option value="">All</option>
+      @for (c of categories; track c) {
+        <option [value]="c">{{ statLabels[c] }}</option>
+      }
+    </select>
+  </label>
+</form>
+
+@if (error()) { <p class="err">{{ error() }}</p> }
+@if (loading()) { <p class="muted">Loading…</p> }
+
+@if (!loading() && missions().length === 0 && !error()) {
+  <p class="muted empty">No missions with these filters. Create one!</p>
+}
+
+<ul class="list">
+  @for (m of missions(); track m.id) {
+    <li class="card mission" [class.done]="m.status === 'Completed'">
+      <div class="top">
+        <span class="badge cat">{{ statLabels[m.category] }}</span>
+        <span class="badge diff-{{ m.difficulty }}">{{ difficultyLabels[m.difficulty] }}</span>
+        <span class="xp">+{{ m.xpReward }} XP</span>
+      </div>
+
+      <h3>{{ m.title }}</h3>
+
+      @if (m.description) { <p class="desc">{{ m.description }}</p> }
+
+      @if (parentTitle(m); as parent) {
+        <p class="meta">Step of: {{ parent }}</p>
+      }
+
+      <div class="meta-row">
+        @if (m.dueDate) {
+          <span class="meta" [class.overdue]="isOverdue(m)">
+            Límite: {{ m.dueDate | date: 'dd/MM/yyyy' : 'UTC' }}
+          </span>
+        }
+        @if (m.subMissionsTotal > 0) {
+          <span class="meta">Pasos: {{ m.subMissionsCompleted }}/{{ m.subMissionsTotal }}</span>
+        }
+        <span class="meta">{{ statusLabels[m.status] }}</span>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="danger" (click)="remove(m)">Delete</button>
+      </div>
+    </li>
+  }
+</ul>

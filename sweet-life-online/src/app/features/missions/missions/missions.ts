@@ -1,0 +1,142 @@
+import { DatePipe } from '@angular/common';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MissionService } from '../../../core/services/mission.service';
+import { CATEGORIES, DIFFICULTIES, STAT_LABELS, DIFFICULTY_LABELS, DIFFICULTY_XP, STATUS_LABELS } from '../../../core/models/labels';
+import { MissionStatus, Mission } from '../../../core/models/mission.model';
+import { StatType } from '../../../core/models/character.model';
+
+@Component({
+  imports: [ ReactiveFormsModule, DatePipe],
+  selector: 'app-missions',
+  styleUrl: './missions.scss',
+  templateUrl: './missions.html',
+})
+export class Missions implements OnInit {
+  private formBuilder = inject(FormBuilder);
+  private service = inject(MissionService);
+
+  readonly categories = CATEGORIES;
+  readonly difficulties = DIFFICULTIES;
+  readonly statLabels = STAT_LABELS;
+  readonly difficultyLabels = DIFFICULTY_LABELS;
+  readonly difficultyXp = DIFFICULTY_XP;
+  readonly statusLabels = STATUS_LABELS;
+
+  readonly statusFilters: { value: MissionStatus | ''; label: string }[] = [
+    { value: 'Active', label: 'Actives' },
+    { value: 'Completed', label: 'Completed' },
+    { value: '', label: 'All' }
+  ]
+
+  missions = signal<Mission[]>([]);
+  parentOptions = signal<Mission[]>([]); // Active missions which can get steps.
+  loading = signal(false);
+  saving = signal(false);
+  showForm = signal(false);
+  error = signal('');
+
+  filters = this.formBuilder.nonNullable.group({
+    status: ['Active' as MissionStatus | '' ],
+    category: ['' as StatType | '' ],
+  });
+
+  form = this.formBuilder.nonNullable.group({
+    title: [ '', [Validators.required, Validators.minLength(3), Validators.maxLength(100)]],
+    description: [ '', Validators.maxLength(500)],
+    category: ['Health' as StatType],
+    difficulty: ['Medium' as 'Easy' | 'Medium' | 'Hard' | 'Epic'],
+    dueDate: [''],
+    parentMissionId: this.formBuilder.control<number | null>(null)
+  });
+
+  get title() { return this.form.controls.title; }
+  get selectedDifficulty() { return this.form.controls.difficulty.value }
+
+  ngOnInit(): void {
+    this.refresh();
+    this.loadParents();
+    this.filters.valueChanges.subscribe(() => this.refresh());
+  }
+  
+  refresh() {
+    this.loading.set(true);
+    this.error.set('');
+    this.service.list(this.filters.getRawValue()).subscribe({
+      next: list => {
+        this.missions.set(list);
+        this.loading.set(false);
+      },
+      error: () => {
+        this.loading.set(false);
+        this.error.set('Unable to load the missions');
+      }
+    })
+  }
+
+  private loadParents() {
+    this.service.list({ status: 'Active' }).subscribe({
+      next: list => this.parentOptions.set(list.filter(mission => mission.parentMissionId == null))
+    });
+  }
+
+  parentTitle(mission: Mission): string | null {
+    if(mission.parentMissionId == null) return null;
+    return this.parentOptions().find(parent => parent.id == mission.parentMissionId)?.title ?? 'A goal';
+  }
+
+  isOverdue(mission: Mission): boolean {
+    return mission.status == 'Active' && !!mission.dueDate && new Date(mission.dueDate) < new Date();
+  }
+
+  toggleForm() {
+    this.showForm.update(v => !v);
+  }
+
+  submit() {
+    if(this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+    
+    const v = this.form.getRawValue();
+
+    this.saving.set(true);
+    this.error.set('');
+
+    this.service.create({
+      title: v.title.trim(),
+      description: v.description.trim() || null,
+      category: v.category,
+      difficulty: v.difficulty,
+      dueDate: v.dueDate ? `${v.dueDate}T00:00:00Z` : null,
+      parentMissionId: v.parentMissionId
+    }).subscribe({
+      next: () => {
+        this.saving.set(false);
+        this.showForm.set(false);
+        this.form.reset({ category: 'Health', difficulty: 'Medium', parentMissionId: null });
+        this.refresh();
+        this.loadParents();
+      },
+      error: e => {
+        this.saving.set(false);
+        this.error.set(e.error?.message ?? 'Unable to create the mission.');
+      }
+    });
+  }
+
+  remove(mission: Mission) {
+    const extra = mission.subMissionsTotal > 0 ? `${mission.subMissionsTotal} steps will be erased as well.` : '';
+
+    if(!window.confirm(`Delete "${mission.title}"? ${extra}`)) return;
+
+    this.service.delete(mission.id).subscribe({
+      next: () => {
+        this.refresh();
+        this.loadParents();
+      },
+      error: () => this.error.set('Unable to delete the mission.')
+    });
+  }
+}

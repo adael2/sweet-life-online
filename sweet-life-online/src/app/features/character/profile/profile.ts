@@ -1,16 +1,8 @@
 import { Component, computed, inject } from '@angular/core';
 import { CharacterService } from '../../../core/services/character.service';
 import { Avatar } from '../../../shared/avatar/avatar';
-import { StatType } from '../../../core/models/character.model';
 import { levelProgress, xpForLevel } from '../../../core/utils/xp';
-
-const STAT_LABELS: Record<StatType, string> = {
-  Health: 'Health',
-  Finance: 'Finance',
-  Knowledge: 'Knowledge',
-  Social: 'Social',
-  Home: 'Home',
-};
+import { STAT_LABELS } from '../../../core/models/labels';
 
 @Component({
   imports: [ Avatar ],

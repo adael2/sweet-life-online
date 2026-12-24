@@ -1,0 +1,42 @@
+.head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; h2 { margin: 0; } }
+
+.card { border: 1px solid #ddd; border-radius: 12px; padding: 1rem; background: #fff; }
+.form { display: flex; flex-direction: column; gap: .9rem; margin-bottom: 1.5rem; }
+
+.field { display: flex; flex-direction: column; gap: .3rem; flex: 1; }
+.field input, .field select, .field textarea, .filters select {
+  padding: .55rem .7rem; font-size: 1rem; border: 1px solid #bbb; border-radius: 8px; font-family: inherit;
+}
+.row { display: flex; gap: .75rem; flex-wrap: wrap; }
+.reward { margin: 0; color: #3f51b5; }
+
+.filters { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;
+  label { display: flex; flex-direction: column; gap: .25rem; font-size: .85rem; }
+}
+
+.list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .75rem; }
+.mission {
+  &.done { opacity: .65; }
+  h3 { margin: .5rem 0 .25rem; font-size: 1.1rem; }
+  .desc { margin: .25rem 0; color: #444; }
+}
+.top { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.xp { margin-left: auto; font-weight: 600; color: #3f51b5; }
+.badge { font-size: .75rem; padding: .15rem .55rem; border-radius: 999px; background: #eceff1; }
+.badge.cat { background: #e8eaf6; color: #3f51b5; }
+.diff-Easy { background: #e8f5e9; color: #2e7d32; }
+.diff-Medium { background: #fff8e1; color: #b26a00; }
+.diff-Hard { background: #ffebee; color: #c62828; }
+.diff-Epic { background: #f3e5f5; color: #6a1b9a; }
+
+.meta-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+.meta { margin: .25rem 0 0; font-size: .85rem; color: #666; }
+.overdue { color: #c62828; font-weight: 600; }
+.muted { color: #666; }
+.empty { text-align: center; margin-top: 2rem; }
+.err { color: #c00; }
+
+.actions { display: flex; justify-content: flex-end; gap: .5rem; margin-top: .5rem; }
+.primary, .danger { padding: .55rem 1rem; border-radius: 8px; font-size: .95rem; cursor: pointer; }
+.primary { background: #3f51b5; color: #fff; border: 0; &:disabled { opacity: .6; cursor: default; } }
+.danger { background: #fff; color: #c62828; border: 1px solid #c62828; }

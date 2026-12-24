@@ -1,6 +1,8 @@
 <header class="top">
-  <a routerLink="/profile">Sweet Life Online</a>
-</header>
-<main class="content">
-  <router-outlet />
-</main>
+    <a routerLink="/profile"><h1>Sweet Life Online</h1></a>
+    <nav>
+      <a routerLink="/profile" routerLinkActive="active">Profile</a>
+      <a routerLink="/missions" routerLinkActive="active">Missions</a>
+    </nav>
+  </header>
+  <main class="content"><router-outlet /></main>

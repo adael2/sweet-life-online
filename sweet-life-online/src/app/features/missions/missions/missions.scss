@@ -40,3 +40,14 @@
 .primary, .danger { padding: .55rem 1rem; border-radius: 8px; font-size: .95rem; cursor: pointer; }
 .primary { background: #3f51b5; color: #fff; border: 0; &:disabled { opacity: .6; cursor: default; } }
 .danger { background: #fff; color: #c62828; border: 1px solid #c62828; }
+
+.notice {
+  margin: 0 0 1rem; padding: .75rem 1rem; border-radius: 10px;
+  background: #e8f5e9; color: #1b5e20; font-weight: 600;
+}
+
+.success {
+  padding: .55rem 1rem; border-radius: 8px; font-size: .95rem; cursor: pointer;
+  background: #2e7d32; color: #fff; border: 0;
+  &:disabled { opacity: .5; cursor: not-allowed; }
+}

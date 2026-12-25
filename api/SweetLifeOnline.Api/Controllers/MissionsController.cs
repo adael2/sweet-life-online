@@ -118,6 +118,37 @@ public class MissionsController(AppDbContext db) : ControllerBase
         return ToResponse(mission);
     }
 
+    [HttpPost("{id:int}/complete")]
+    public async Task<ActionResult<CompleteMissionResponse>> Complete(int id)
+    {
+        // With tracking and attributes: GameRules.CompleteMission modify both
+        var character = await db.Characters
+            .Include(c => c.Stats)
+            .FirstOrDefaultAsync(c => c.OwnerId == OwnerId);
+        if (character is null) return NoCharacter();
+
+        var mission = await db.Missions
+            .Include(m => m.SubMissions)
+            .FirstOrDefaultAsync(m => m.Id == id && m.CharacterId == character.Id);
+        if (mission is null) return NotFound();
+
+        if (mission.Status != MissionStatus.Active)
+            return Conflict(new { message = "This mission is not active anymore." });
+
+        if (mission.SubMissions.Any(s => s.Status == MissionStatus.Active))
+            return Conflict(new { message = "First, finish all the step for this missions." });
+
+        var leveledUp = GameRules.CompleteMission(character, mission);
+        await db.SaveChangesAsync();
+
+        return Ok(new CompleteMissionResponse(
+            ToResponse(mission),
+            CharacterMapper.ToResponse(character),
+            mission.XpReward,
+            leveledUp,
+            character.Level));
+    }
+
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id)
     {

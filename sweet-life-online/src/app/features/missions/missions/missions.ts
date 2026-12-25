@@ -2,6 +2,7 @@ import { DatePipe } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MissionService } from '../../../core/services/mission.service';
+import { CharacterService } from '../../../core/services/character.service';
 import { CATEGORIES, DIFFICULTIES, STAT_LABELS, DIFFICULTY_LABELS, DIFFICULTY_XP, STATUS_LABELS } from '../../../core/models/labels';
 import { MissionStatus, Mission } from '../../../core/models/mission.model';
 import { StatType } from '../../../core/models/character.model';
@@ -14,7 +15,9 @@ import { StatType } from '../../../core/models/character.model';
 })
 export class Missions implements OnInit {
   private formBuilder = inject(FormBuilder);
-  private service = inject(MissionService);
+  private missionService = inject(MissionService);
+  private charactersService = inject(CharacterService);
+  
 
   readonly categories = CATEGORIES;
   readonly difficulties = DIFFICULTIES;
@@ -29,12 +32,17 @@ export class Missions implements OnInit {
     { value: '', label: 'All' }
   ]
 
+  completingId = signal<number | null>(null);
   missions = signal<Mission[]>([]);
   parentOptions = signal<Mission[]>([]); // Active missions which can get steps.
   loading = signal(false);
   saving = signal(false);
   showForm = signal(false);
   error = signal('');
+  notice = signal('');
+
+  // Revisar el setTimeout
+  private noticeTimer?: ReturnType<any>;
 
   filters = this.formBuilder.nonNullable.group({
     status: ['Active' as MissionStatus | '' ],
@@ -62,7 +70,7 @@ export class Missions implements OnInit {
   refresh() {
     this.loading.set(true);
     this.error.set('');
-    this.service.list(this.filters.getRawValue()).subscribe({
+    this.missionService.list(this.filters.getRawValue()).subscribe({
       next: list => {
         this.missions.set(list);
         this.loading.set(false);
@@ -74,8 +82,12 @@ export class Missions implements OnInit {
     })
   }
 
+  hasPendingSteps(m: Mission): boolean {
+    return m.subMissionsCompleted < m.subMissionsTotal;
+  }
+
   private loadParents() {
-    this.service.list({ status: 'Active' }).subscribe({
+    this.missionService.list({ status: 'Active' }).subscribe({
       next: list => this.parentOptions.set(list.filter(mission => mission.parentMissionId == null))
     });
   }
@@ -93,6 +105,41 @@ export class Missions implements OnInit {
     this.showForm.update(v => !v);
   }
 
+  private showNotice(text: string) {
+    clearTimeout(this.noticeTimer);
+    this.notice.set(text);
+    this.noticeTimer = setTimeout(() => this.notice.set(''), 5000);
+  }
+
+  complete(m: Mission) {
+    if (this.completingId() !== null) return;
+
+    this.completingId.set(m.id);
+    this.error.set('');
+
+    this.missionService.complete(m.id).subscribe({
+      next: r => {
+        this.completingId.set(null);
+
+        // El perfil y cualquier otra pantalla ven el personaje actualizado
+        this.charactersService.character.set(r.character);
+
+        this.showNotice(
+          r.leveledUp
+            ? `🎉 Mission complete! +${r.xpGained} XP. Level unlocked ${r.newLevel}!`
+            : `✅ Mission complete. +${r.xpGained} XP`
+        );
+
+        this.refresh();
+        this.loadParents();
+      },
+      error: e => {
+        this.completingId.set(null);
+        this.error.set(e.error?.message ?? 'Unable to complete the mission.');
+      }
+    });
+  }
+
   submit() {
     if(this.form.invalid) {
       this.form.markAllAsTouched();
@@ -104,7 +151,7 @@ export class Missions implements OnInit {
     this.saving.set(true);
     this.error.set('');
 
-    this.service.create({
+    this.missionService.create({
       title: v.title.trim(),
       description: v.description.trim() || null,
       category: v.category,
@@ -131,7 +178,7 @@ export class Missions implements OnInit {
 
     if(!window.confirm(`Delete "${mission.title}"? ${extra}`)) return;
 
-    this.service.delete(mission.id).subscribe({
+    this.missionService.delete(mission.id).subscribe({
       next: () => {
         this.refresh();
         this.loadParents();

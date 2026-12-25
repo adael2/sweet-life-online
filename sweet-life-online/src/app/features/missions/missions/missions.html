@@ -5,6 +5,10 @@
   </button>
 </div>
 
+@if (notice()) {
+    <p class="notice" role="status">{{ notice() }}</p>
+}
+
 @if (showForm()) {
   <form [formGroup]="form" (ngSubmit)="submit()" class="card form">
     <label class="field">
@@ -123,8 +127,16 @@
         }
         <span class="meta">{{ statusLabels[m.status] }}</span>
       </div>
-
+      
       <div class="actions">
+        @if (m.status === 'Active') {
+          <button type="button" class="success"
+                  [disabled]="completingId() !== null || hasPendingSteps(m)"
+                  [attr.title]="hasPendingSteps(m) ? 'Complete the steps first' : null"
+                  (click)="complete(m)">
+            {{ completingId() === m.id ? 'Completando…' : 'Completar' }}
+          </button>
+        }
         <button type="button" class="danger" (click)="remove(m)">Delete</button>
       </div>
     </li>

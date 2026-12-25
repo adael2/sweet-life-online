@@ -54,3 +54,10 @@ public record MissionResponse(
     int? ParentMissionId,
     int SubMissionsTotal,
     int SubMissionsCompleted);
+
+public record CompleteMissionResponse(
+    MissionResponse Mission,
+    CharacterResponse Character,
+    int XpGained,
+    bool LeveledUp,
+    int NewLevel);

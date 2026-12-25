@@ -39,7 +39,7 @@ public class CharactersController(AppDbContext db) : ControllerBase
         db.Characters.Add(character);
         await db.SaveChangesAsync();
 
-        return CreatedAtAction(nameof(GetById), new { id = character.Id }, ToResponse(character));
+        return CreatedAtAction(nameof(GetById), new { id = character.Id }, CharacterMapper.ToResponse(character));
     }
 
     [HttpGet("{id:int}")]
@@ -50,7 +50,7 @@ public class CharactersController(AppDbContext db) : ControllerBase
             .Include(c => c.Stats)
             .FirstOrDefaultAsync(c => c.Id == id && c.OwnerId == OwnerId);
 
-        return character is null ? NotFound() : ToResponse(character);
+        return character is null ? NotFound() : CharacterMapper.ToResponse(character);
     }
 
     // Show the character of the current user.
@@ -62,24 +62,6 @@ public class CharactersController(AppDbContext db) : ControllerBase
             .Include(c => c.Stats)
             .FirstOrDefaultAsync(c => c.OwnerId == OwnerId);
 
-        return character is null ? NotFound() : ToResponse(character);
+        return character is null ? NotFound() : CharacterMapper.ToResponse(character);
     }
-
-    private static CharacterResponse ToResponse(Character c) => new(
-        c.Id,
-        c.Name,
-        c.Level,
-        c.TotalXp,
-        GameRules.XpForLevel(c.Level),
-        GameRules.XpForLevel(c.Level + 1),
-        new AppearanceDto
-        {
-            Body = c.Appearance.Body,
-            Hair = c.Appearance.Hair,
-            Outfit = c.Appearance.Outfit,
-            Accessory = c.Appearance.Accessory,
-            SkinColor = c.Appearance.SkinColor,
-            HairColor = c.Appearance.HairColor
-        },
-        c.Stats.OrderBy(s => s.Type).Select(s => new StatDto(s.Type, s.Value, s.Xp)).ToList());
 }

@@ -1,4 +1,4 @@
-import { StatType } from './character.model';
+import { Character, StatType } from './character.model';
 
 export type MissionDifficulty = 'Easy' | 'Medium' | 'Hard' | 'Epic';
 export type MissionStatus = 'Active' | 'Completed' | 'Failed' | 'Archived';
@@ -32,4 +32,12 @@ export interface MissionFilters {
   status?: MissionStatus | '';
   category?: StatType | '';
   parentId?: number;
+}
+
+export interface CompleteMissionResult {
+  mission: Mission;
+  character: Character;
+  xpGained: number;
+  leveledUp: boolean;
+  newLevel: number;
 }

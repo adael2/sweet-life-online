@@ -1,0 +1,17 @@
+@if (levelUpService.level(); as lvl) {
+  <div class="backdrop" (click)="levelUpService.dismiss()" role="dialog" aria-modal="true"
+       aria-label="Level reached">
+    <div class="confetti" aria-hidden="true">
+      @for (p of pieces; track $index) {
+        <i [style.left.%]="p.left" [style.background]="p.color"
+           [style.animation-delay.s]="p.delay" [style.animation-duration.s]="p.duration"></i>
+      }
+    </div>
+
+    <div class="card">
+      <p class="small">Level reached!</p>
+      <p class="big">{{ lvl }}</p>
+      <p class="hint">Press here to continue.</p>
+    </div>
+  </div>
+}

@@ -6,6 +6,7 @@ import { CharacterService } from '../../../core/services/character.service';
 import { CATEGORIES, DIFFICULTIES, STAT_LABELS, DIFFICULTY_LABELS, DIFFICULTY_XP, STATUS_LABELS } from '../../../core/models/labels';
 import { MissionStatus, Mission } from '../../../core/models/mission.model';
 import { StatType } from '../../../core/models/character.model';
+import { LevelUpService } from '../../../core/services/level-up.service';
 
 @Component({
   imports: [ ReactiveFormsModule, DatePipe],
@@ -17,6 +18,7 @@ export class Missions implements OnInit {
   private formBuilder = inject(FormBuilder);
   private missionService = inject(MissionService);
   private charactersService = inject(CharacterService);
+  private levelUp = inject(LevelUpService);
   
 
   readonly categories = CATEGORIES;
@@ -123,6 +125,10 @@ export class Missions implements OnInit {
 
         // El perfil y cualquier otra pantalla ven el personaje actualizado
         this.charactersService.character.set(r.character);
+
+        if(r.leveledUp) {
+          this.levelUp.show(r.newLevel);
+        }
 
         this.showNotice(
           r.leveledUp

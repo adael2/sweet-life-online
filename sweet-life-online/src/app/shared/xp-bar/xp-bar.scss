@@ -1,0 +1,14 @@
+:host { display: block; }
+
+.xp { display: flex; align-items: center; gap: .6rem; }
+.lvl { font-weight: 700; white-space: nowrap; }
+.txt { font-size: .8rem; opacity: .9; white-space: nowrap; }
+
+.bar {
+  width: 140px; height: 10px; border-radius: 999px;
+  background: rgba(255, 255, 255, .3); overflow: hidden;
+}
+.fill {
+  height: 100%; border-radius: 999px; background: #ffd54f;
+  transition: width .6s ease;
+}

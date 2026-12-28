@@ -1,0 +1,12 @@
+@if (character(); as c) {
+  <div class="xp" [attr.title]="c.name + ' · ' + c.totalXp + ' XP total'">
+    <span class="lvl">Nv. {{ c.level }}</span>
+
+    <div class="bar" role="progressbar" aria-label="Progreso de experiencia"
+         [attr.aria-valuenow]="percent()" aria-valuemin="0" aria-valuemax="100">
+      <div class="fill" [style.width.%]="percent()"></div>
+    </div>
+
+    <span class="txt">{{ into() }}/{{ needed() }} XP</span>
+  </div>
+}

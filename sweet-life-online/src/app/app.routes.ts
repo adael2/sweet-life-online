@@ -23,5 +23,11 @@ export const routes: Routes = [
         canActivate: [hasCharacterGuard],
         loadComponent: () => import('./features/missions/missions/missions').then(m => m.Missions)
     },
+    {
+        path: 'goals',
+        canActivate: [hasCharacterGuard],
+        loadComponent: () =>
+            import('./features/goals/goals/goals').then(m => m.Goals)
+    },
     { path: '**', redirectTo: 'profile' }
 ];

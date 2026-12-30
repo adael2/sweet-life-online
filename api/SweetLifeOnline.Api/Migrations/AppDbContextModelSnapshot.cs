@@ -3,6 +3,7 @@ using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 using SweetLifeOnline.Api.Data;
 
 #nullable disable
@@ -15,35 +16,41 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261220030631_initialCreate";
+    public override string LastMigrationId => "20261230202009_InitialCreate";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
-        modelBuilder.HasAnnotation("ProductVersion", "11.0.1");
+        modelBuilder
+            .HasAnnotation("ProductVersion", "11.0.1")
+            .HasAnnotation("Relational:MaxIdentifierLength", 63);
+
+        NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
         modelBuilder.Entity("SweetLifeOnline.Api.Domain.Character", b =>
             {
-                b.Property<int>("Id")
+                var id = b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
 
                 b.Property<DateTime>("CreatedAt")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("timestamp with time zone");
 
                 b.Property<int>("Level")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
 
                 b.Property<string>("Name")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("OwnerId")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<int>("TotalXp")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
 
                 b.HasKey("Id");
 
@@ -52,22 +59,24 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("SweetLifeOnline.Api.Domain.CharacterStat", b =>
             {
-                b.Property<int>("Id")
+                var id = b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
 
                 b.Property<int>("CharacterId")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
 
                 b.Property<string>("Type")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<int>("Value")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
 
                 b.Property<int>("Xp")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
 
                 b.HasKey("Id");
 
@@ -79,36 +88,38 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("SweetLifeOnline.Api.Domain.InventoryItem", b =>
             {
-                b.Property<int>("Id")
+                var id = b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
 
                 b.Property<string>("Barcode")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("Category")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<int>("CharacterId")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
 
                 b.Property<DateTime?>("ExpiresAt")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("timestamp with time zone");
 
                 b.Property<decimal>("MinQuantity")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("numeric");
 
                 b.Property<string>("Name")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<decimal>("Quantity")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("numeric");
 
                 b.Property<string>("Unit")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.HasKey("Id");
 
@@ -119,46 +130,48 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("SweetLifeOnline.Api.Domain.Mission", b =>
             {
-                b.Property<int>("Id")
+                var id = b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
 
                 b.Property<string>("Category")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<int>("CharacterId")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
 
                 b.Property<DateTime?>("CompletedAt")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("timestamp with time zone");
 
                 b.Property<DateTime>("CreatedAt")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("timestamp with time zone");
 
                 b.Property<string>("Description")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("Difficulty")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<DateTime?>("DueDate")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("timestamp with time zone");
 
                 b.Property<int?>("ParentMissionId")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
 
                 b.Property<string>("Status")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("Title")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<int>("XpReward")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
 
                 b.HasKey("Id");
 
@@ -174,31 +187,31 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.OwnsOne("SweetLifeOnline.Api.Domain.CharacterAppearance", "Appearance", b1 =>
                     {
                         b1.Property<int>("CharacterId")
-                            .HasColumnType("INTEGER");
+                            .HasColumnType("integer");
 
                         b1.Property<string>("Accessory")
                             .IsRequired()
-                            .HasColumnType("TEXT");
+                            .HasColumnType("text");
 
                         b1.Property<string>("Body")
                             .IsRequired()
-                            .HasColumnType("TEXT");
+                            .HasColumnType("text");
 
                         b1.Property<string>("Hair")
                             .IsRequired()
-                            .HasColumnType("TEXT");
+                            .HasColumnType("text");
 
                         b1.Property<string>("HairColor")
                             .IsRequired()
-                            .HasColumnType("TEXT");
+                            .HasColumnType("text");
 
                         b1.Property<string>("Outfit")
                             .IsRequired()
-                            .HasColumnType("TEXT");
+                            .HasColumnType("text");
 
                         b1.Property<string>("SkinColor")
                             .IsRequired()
-                            .HasColumnType("TEXT");
+                            .HasColumnType("text");
 
                         b1.HasKey("CharacterId");
 

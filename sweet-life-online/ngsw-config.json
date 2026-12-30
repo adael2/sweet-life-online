@@ -31,8 +31,7 @@
     {
       "name": "api-lecturas",
       "urls": [
-        "http://localhost:5288/api/**",
-        "https://api.sweet-life-online.com/api/**"
+        "https://sweet-life-online.onrender.com/api/**"
       ],
       "cacheConfig": {
         "strategy": "freshness",

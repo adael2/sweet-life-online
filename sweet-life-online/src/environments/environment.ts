@@ -1,4 +1,4 @@
 export const environment = {
     production: true,
-    apiUrl: 'https://api.sweet-life-online.com/api',
+    apiUrl: 'https://sweet-life-online.onrender.com/api',
 };

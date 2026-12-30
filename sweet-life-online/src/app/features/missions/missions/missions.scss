@@ -5,10 +5,12 @@
 
 .field { display: flex; flex-direction: column; gap: .3rem; flex: 1; }
 .field input, .field select, .field textarea, .filters select {
-  padding: .55rem .7rem; font-size: 1rem; border: 1px solid #bbb; border-radius: 8px; font-family: inherit;
+  padding: .55rem .7rem; font-size: 1rem; border: 1px solid #bbb; border-radius: 8px; font-family: inherit; width: 100%;
 }
 .row { display: flex; gap: .75rem; flex-wrap: wrap; }
 .reward { margin: 0; color: #3f51b5; }
+
+.row .field { min-width: 140px; }
 
 .filters { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;
   label { display: flex; flex-direction: column; gap: .25rem; font-size: .85rem; }

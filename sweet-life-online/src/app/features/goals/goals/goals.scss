@@ -7,7 +7,7 @@ h2 { margin-top: 0; }
 
 /* Summary */
 .summary { margin-bottom: 1.25rem; }
-.summary-top { display: flex; gap: 2rem; margin-bottom: .75rem; }
+.summary-top { display: flex; gap: 2rem; margin-bottom: .75rem; flex-wrap: wrap; gap: 1rem 2rem; }
 .big { margin: 0; font-size: 1.6rem; font-weight: 700; color: #3f51b5; }
 .cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .75rem; margin-top: 1rem; }
 .cat-head { display: flex; justify-content: space-between; font-size: .85rem; margin-bottom: .25rem; }
@@ -40,9 +40,9 @@ h2 { margin-top: 0; }
 
 /* Steps */
 .steps { margin-top: .9rem; padding-top: .75rem; border-top: 1px dashed #ccc; display: flex; flex-direction: column; gap: .5rem; }
-.step { display: flex; align-items: center; gap: .5rem; &.done { opacity: .6; .step-title { text-decoration: line-through; } } }
+.step { flex-wrap: wrap; display: flex; align-items: center; gap: .5rem; &.done { opacity: .6; .step-title { text-decoration: line-through; } } }
 .check { width: 1.2rem; text-align: center; }
-.step-title { flex: 1; }
+.step-title { flex: 1 1 140px; min-width: 0; overflow-wrap: anywhere; }
 .step-xp { font-size: .8rem; color: #3f51b5; white-space: nowrap; }
 
 .add-step { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .5rem;

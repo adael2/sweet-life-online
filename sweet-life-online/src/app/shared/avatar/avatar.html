@@ -1,0 +1,92 @@
+<svg class="avatar" viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg"
+     role="img" aria-label="Avatar">
+
+  <!-- 1 layer: backhair (just the length) -->
+  @if (appearance.hair === 'hair_03') {
+    <rect x="62" y="40" width="76" height="110" rx="30" [attr.fill]="appearance.hairColor" />
+  }
+
+  <!-- 2 layer: legs and shoes -->
+  <rect [attr.x]="legLeftX" y="200" width="26" height="90" rx="8" [attr.fill]="pants" />
+  <rect [attr.x]="legRightX" y="200" width="26" height="90" rx="8" [attr.fill]="pants" />
+  <ellipse [attr.cx]="legLeftX + 13" cy="294" rx="17" ry="8" fill="#222" />
+  <ellipse [attr.cx]="legRightX + 13" cy="294" rx="17" ry="8" fill="#222" />
+
+  <!-- 3 layer: arms and hands -->
+  <rect [attr.x]="armLeftX" y="116" width="16" height="64" rx="8" [attr.fill]="shirt" />
+  <rect [attr.x]="armRightX" y="116" width="16" height="64" rx="8" [attr.fill]="shirt" />
+  <circle [attr.cx]="armLeftX + 8" cy="186" r="9" [attr.fill]="appearance.skinColor" />
+  <circle [attr.cx]="armRightX + 8" cy="186" r="9" [attr.fill]="appearance.skinColor" />
+
+  <!-- 4 layer: neck -->
+  <rect x="90" y="94" width="20" height="26" [attr.fill]="appearance.skinColor" />
+
+  <!-- 5 layer: torso and clothing details -->
+  <rect [attr.x]="torsoX" y="112" [attr.width]="torsoW" height="96" rx="16" [attr.fill]="shirt" />
+
+  @switch (appearance.outfit) {
+    @case ('outfit_02') {
+      <rect [attr.x]="torsoX" y="150" [attr.width]="torsoW" height="10" fill="#fff" opacity=".85" />
+    }
+    @case ('outfit_03') {
+      <path d="M88 112 L100 130 L112 112 Z" fill="#fff" />
+      <path d="M100 118 L94 134 L100 168 L106 134 Z" fill="#c0392b" />
+    }
+    @case ('outfit_04') {
+      <rect [attr.x]="torsoX" y="192" [attr.width]="torsoW" height="10" fill="#5b3a1e" />
+      <rect x="95" y="190" width="10" height="14" rx="2" fill="#d4af37" />
+    }
+  }
+
+  <!-- 6 layer: head and face -->
+  <circle cx="100" cy="70" r="34" [attr.fill]="appearance.skinColor" />
+  <circle cx="88" cy="72" r="3.5" fill="#222" />
+  <circle cx="112" cy="72" r="3.5" fill="#222" />
+  <path d="M90 87 Q100 95 110 87" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round" />
+
+  <!-- 7 layer: front hair -->
+  @switch (appearance.hair) {
+    @case ('hair_01') {
+      <path d="M64 70 Q60 28 100 30 Q140 28 136 70 Q126 48 100 50 Q74 48 64 70 Z" [attr.fill]="appearance.hairColor" />
+    }
+    @case ('hair_02') {
+      <path d="M64 70 Q60 28 100 30 Q140 28 136 70 Q126 48 100 50 Q74 48 64 70 Z" [attr.fill]="appearance.hairColor" />
+      <rect x="62" y="56" width="12" height="40" rx="6" [attr.fill]="appearance.hairColor" />
+      <rect x="126" y="56" width="12" height="40" rx="6" [attr.fill]="appearance.hairColor" />
+    }
+    @case ('hair_03') {
+      <path d="M64 70 Q60 28 100 30 Q140 28 136 70 Q126 48 100 50 Q74 48 64 70 Z" [attr.fill]="appearance.hairColor" />
+      <rect x="62" y="56" width="12" height="90" rx="6" [attr.fill]="appearance.hairColor" />
+      <rect x="126" y="56" width="12" height="90" rx="6" [attr.fill]="appearance.hairColor" />
+    }
+    @case ('hair_04') {
+      <g [attr.fill]="appearance.hairColor">
+        <circle cx="72" cy="44" r="16" /><circle cx="86" cy="36" r="16" />
+        <circle cx="100" cy="33" r="16" /><circle cx="114" cy="36" r="16" />
+        <circle cx="128" cy="44" r="16" /><circle cx="66" cy="60" r="13" />
+        <circle cx="134" cy="60" r="13" />
+      </g>
+    }
+    @case ('hair_05') {
+      <path d="M68 62 Q100 34 132 62 Q100 48 68 62 Z" [attr.fill]="appearance.hairColor" opacity=".7" />
+    }
+  }
+
+  <!-- 8 Layer: accesories -->
+  @switch (appearance.accessory) {
+    @case ('glasses') {
+      <g fill="none" stroke="#222" stroke-width="2.5">
+        <circle cx="88" cy="72" r="10" /><circle cx="112" cy="72" r="10" />
+        <path d="M98 72 H102" />
+      </g>
+    }
+    @case ('hat') {
+      <path d="M64 62 Q64 22 100 22 Q136 22 136 62 Z" fill="#c0392b" />
+      <rect x="110" y="56" width="46" height="9" rx="4" fill="#962d22" />
+    }
+    @case ('scarf') {
+      <rect x="82" y="104" width="36" height="14" rx="7" fill="#e67e22" />
+      <rect x="108" y="112" width="12" height="34" rx="5" fill="#e67e22" />
+    }
+  }
+</svg>

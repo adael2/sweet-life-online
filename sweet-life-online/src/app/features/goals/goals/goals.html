@@ -1,0 +1,134 @@
+<h2>Year goals</h2>
+
+<!-- Summary -->
+<section class="card summary">
+  <div class="summary-top">
+    <div>
+      <p class="big">{{ summary().goalsDone }} / {{ summary().goals }}</p>
+      <p class="muted">Goals completed</p>
+    </div>
+    <div>
+      <p class="big">{{ summary().stepsDone }} / {{ summary().steps }}</p>
+      <p class="muted">steps completed</p>
+    </div>
+  </div>
+
+  <div class="bar" role="progressbar" aria-label="Goals completed"
+       [attr.aria-valuenow]="summary().percent" aria-valuemin="0" aria-valuemax="100">
+    <div class="fill" [style.width.%]="summary().percent"></div>
+  </div>
+
+  @if (byCategory().length > 0) {
+    <div class="cats">
+      @for (c of byCategory(); track c.label) {
+        <div class="cat">
+          <div class="cat-head"><span>{{ c.label }}</span><span>{{ c.done }}/{{ c.total }}</span></div>
+          <div class="bar small"><div class="fill" [style.width.%]="c.percent"></div></div>
+        </div>
+      }
+    </div>
+  }
+</section>
+
+@if (notice()) { <p class="notice" role="status">{{ notice() }}</p> }
+@if (error()) { <p class="err">{{ error() }}</p> }
+
+<div class="tabs" role="tablist">
+  @for (t of tabs; track t.value) {
+    <button type="button" role="tab" class="tab" [class.on]="tab() === t.value"
+            (click)="tab.set(t.value)">{{ t.label }}</button>
+  }
+</div>
+
+@if (loading()) { <p class="muted">Loading...</p> }
+
+@if (!loading() && goals().length === 0 && !error()) {
+  <p class="muted empty">
+    There are no goals in this tab. Create one in <strong>Missions</strong> and then add the steps here.
+  </p>
+}
+
+<ul class="list">
+  @for (g of goals(); track g.goal.id) {
+    <li class="card goal" [class.done]="g.goal.status === 'Completed'">
+      <div class="top">
+        <span class="badge cat-b">{{ statLabels[g.goal.category] }}</span>
+        <span class="badge diff-{{ g.goal.difficulty }}">{{ difficultyLabels[g.goal.difficulty] }}</span>
+        <span class="xp">+{{ g.goal.xpReward }} XP</span>
+      </div>
+
+      <h3>{{ g.goal.title }}</h3>
+      @if (g.goal.description) { <p class="desc">{{ g.goal.description }}</p> }
+
+      <div class="bar" role="progressbar" [attr.aria-valuenow]="g.percent" aria-valuemin="0" aria-valuemax="100">
+        <div class="fill" [style.width.%]="g.percent"></div>
+      </div>
+
+      <div class="goal-row">
+        <span class="goal">
+          @if (g.total > 0) { {{ g.done }}/{{ g.total }} pasos · }
+          {{ g.percent }}%
+        </span>
+        @if (g.goal.dueDate) {
+          <span class="goal" [class.overdue]="g.overdue">
+            Límite: {{ g.goal.dueDate | date: 'dd/MM/yyyy' : 'UTC' }}
+          </span>
+        }
+      </div>
+
+      <div class="actions">
+        <button type="button" class="link" (click)="toggle(g.goal.id)">
+          {{ isOpen(g.goal.id) ? 'Hide steps' : 'Show steps' }} ({{ g.total }})
+        </button>
+
+        @if (g.goal.status === 'Active') {
+          <button type="button" class="success"
+                  [disabled]="!g.canComplete || busyId() !== null"
+                  [attr.title]="!g.canComplete ? 'Complete all step first' : null"
+                  (click)="complete(g.goal)">
+            {{ busyId() === g.goal.id ? 'Completeting…' : 'Complete goal' }}
+          </button>
+        }
+        <button type="button" class="danger" (click)="remove(g.goal, g.total)">Delete</button>
+      </div>
+
+      @if (isOpen(g.goal.id)) {
+        <div class="steps">
+          @for (s of g.steps; track s.id) {
+            <div class="step" [class.done]="s.status === 'Completed'">
+              <span class="check" aria-hidden="true">{{ s.status === 'Completed' ? '✔' : '○' }}</span>
+              <span class="step-title">{{ s.title }}</span>
+              <span class="step-xp">+{{ s.xpReward }} XP</span>
+
+              @if (s.status === 'Active') {
+                <button type="button" class="success small-btn"
+                        [disabled]="busyId() !== null" (click)="complete(s)">Done</button>
+                <button type="button" class="danger small-btn" (click)="remove(s)">✕</button>
+              }
+            </div>
+          }
+
+          @if (g.steps.length === 0) {
+            <p class="muted">This goal does not have steps yet.</p>
+          }
+
+          @if (g.goal.status === 'Active') {
+            <div class="add-step">
+              <input #stepTitle type="text" maxlength="100" placeholder="New step…"
+                     (keyup.enter)="addStep(g.goal, stepTitle, stepDiff)" />
+              <select #stepDiff>
+                @for (d of difficulties; track d) {
+                  <option [value]="d" [selected]="d === 'Easy'">
+                    {{ difficultyLabels[d] }} (+{{ difficultyXp[d] }})
+                  </option>
+                }
+              </select>
+              <button type="button" class="primary small-btn"
+                      (click)="addStep(g.goal, stepTitle, stepDiff)">Add</button>
+            </div>
+          }
+        </div>
+      }
+    </li>
+  }
+</ul>

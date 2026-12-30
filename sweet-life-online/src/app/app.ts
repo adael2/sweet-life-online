@@ -1,25 +1,12 @@
 import { Component, signal } from '@angular/core';
-import { ApiService } from './services/api/api';
-import { RouterOutlet } from '@angular/router';
+import { RouterLink, RouterOutlet, RouterLinkActive } from '@angular/router';
+import { XpBar } from './shared/xp-bar/xp-bar';
+import { LevelUpOverlay } from './shared/level-up-overlay/level-up-overlay';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, XpBar, LevelUpOverlay],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
 })
-export class App {
-  protected readonly title = signal('sweet-life-online');
-  private readonly apiService = new ApiService();
-
-  ngOnInit() {
-    this.apiService.get('ping').subscribe({
-      next: (response) => {
-        console.log('API Response:', response);
-      },
-      error: (error) => {
-        console.error('API Error:', error);
-      }
-    });
-  }
-}
+export class App {}

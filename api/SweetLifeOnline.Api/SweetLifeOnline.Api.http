@@ -5,7 +5,7 @@ Accept: application/json
 
 ###
 
-GET {{SweetLifeOnline.Api_HostAddress}}/weatherforecast/
+GET {{SweetLifeOnline.Api_HostAddress}}/ping/
 Accept: application/json
 
 ###

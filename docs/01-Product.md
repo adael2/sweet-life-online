@@ -10,7 +10,7 @@ Sweet Life Online transforms personal goals into an RPG experience, helping user
 
 Many people abandon their yearly goals around mid-year because they lose focus and motivation. At the same time, many people spend hours playing role-playing games, where progress is visible and rewarding. This product applies the RPG loop (missions, XP, levels) to real-life goals to keep people engaged.
 
-## Users
+## Stakeholders
 
 | Role | Description |
 | :--- | :---: |
